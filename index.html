@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auth Page</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    .signup { background: #28a745; }
+    .login { background: #007bff; }
+    .google { background: #db4437; }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Welcome</h2>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button class="signup" onclick="signUp()">Sign Up</button>
+  <button class="login" onclick="login()">Login</button>
+  <button class="google" onclick="googleLogin()">Sign in with Google</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+  // 🔥 YOUR FIREBASE CONFIG HERE
+const firebaseConfig = {
+  apiKey: "AIzaSyBzk8AryQPB6q3MOBKTNwA2wjjFlmAbanY",
+  authDomain: "sign-and-login-b0ca1.firebaseapp.com",
+  projectId: "sign-and-login-b0ca1",
+  storageBucket: "sign-and-login-b0ca1.firebasestorage.app",
+  messagingSenderId: "1008527063684",
+  appId: "1:1008527063684:web:96a489d7168adc2f7a20d1"
+};
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  function showMessage(msg) {
+    document.getElementById("message").innerText = msg;
+  }
+
+  // SIGN UP
+  function signUp() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(() => showMessage("Account created successfully"))
+      .catch(err => showMessage(err.message));
+  }
+
+  // LOGIN
+  function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then(() => showMessage("Login successful"))
+      .catch(err => showMessage(err.message));
+  }
+
+  // GOOGLE LOGIN
+  function googleLogin() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    auth.signInWithPopup(provider)
+      .then(() => showMessage("Google login successful"))
+      .catch(err => showMessage(err.message));
+  }
+</script>
+
+</body>
+</html>
